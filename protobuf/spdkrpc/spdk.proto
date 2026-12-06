@@ -417,6 +417,11 @@ message EngineCreateRequest {
     // connect to its upstream replica/shardgroup bdevs (controller->replica leg).
     // Unset (0) == TCP preserves the historical behavior.
     ptypes.TransportType transport_type = 15;
+
+    // engine_replica_timeout is the time in seconds the engine waits for an
+    // unreachable replica before failing it. The last healthy replica is
+    // failed only after twice this value. 0 means the engine default.
+    int64 engine_replica_timeout = 16;
 }
 
 message EngineDeleteRequest {

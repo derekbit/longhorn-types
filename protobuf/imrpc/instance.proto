@@ -99,6 +99,11 @@ message SpdkInstanceSpec {
 	// Kept on the spec (not the request) because the delete path reads the spec
 	// and must tear down the same transport it created. Unset (0) == TCP.
 	ptypes.TransportType transport_type = 17;
+
+	// engine_replica_timeout - engine only: the time in seconds the engine
+	// waits for an unreachable replica before failing it. The last healthy
+	// replica is failed only after twice this value. 0 means the engine default.
+	int64 engine_replica_timeout = 18;
 }
 
 message LocalInstanceSpec {
